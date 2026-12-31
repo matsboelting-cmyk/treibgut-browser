@@ -1,0 +1,8 @@
+node_modules/
+*.zip
+*.neu
+*.log
+.env
+.claude/
+Thumbs.db
+desktop.ini

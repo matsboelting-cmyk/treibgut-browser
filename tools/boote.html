@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Boote ansehen</title><style>html,body{margin:0;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style><body>
+<script src="../vendor/three.min.js"></script><script src="../js/world.js"></script><script src="../js/models.js"></script><script src="../js/boot.js"></script><script src="../js/hoehle.js"></script><script src="../js/hafen.js"></script><script src="../js/post.js"></script>
+<script>
+// view(typ, anteil, winkel, abstand, hoehe): typ 0 Floss, 1 Katamaran, 2 Segelschiff
+const R = new THREE.WebGLRenderer({ antialias: false }); R.setSize(1600, 900, false); R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; document.body.append(R.domElement);
+const cam = new THREE.PerspectiveCamera(45, 16 / 9, .1, 1600), B = Boats.make(), scene = World.scene; World.build(0, {}); const y = World.cur.yard, g = new THREE.Group(); g.position.set(y[0], World.cur.flat[0][3] + .15, y[1]); g.rotation.y = Math.PI / 2 - World.cur.yardTh; scene.add(g); g.add(B.g);
+function view(t, f = 1, a = .7, d = 8, h = 3, hour = 10, m = 1) { const pl = Models.boatPlan(t), fu = Boats.full(pl), c = n => Math.round(n * f), hv = { rahmen: c(pl.rahmen), seil: c(pl.seil), schwimmer: fu.schwimmer.slice(0, c(pl.schwimmer)), deck: fu.deck.slice(0, c(pl.deck)), segel: f >= 1 ? 1 : 0 }; B.set(hv, pl, t, m); const p = g.position; cam.position.set(p.x + Math.cos(a) * d, p.y + h, p.z + Math.sin(a) * d); cam.lookAt(p.x, p.y + (t === 2 ? 2.6 : 1.5), p.z); World.daylight(hour, p); World.update(.016, cam); B.update(.016, 1); Post.render(R, scene, cam); return Post.info; }
+view(0);
+</script>

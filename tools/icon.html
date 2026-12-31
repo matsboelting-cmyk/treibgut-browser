@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Symbol</title><style>html,body{margin:0;overflow:hidden;background:#2f9fd0}</style><body>
+<script src="../vendor/three.min.js"></script><script src="../js/world.js"></script><script src="../js/models.js"></script>
+<script>
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(512, 512); R.outputEncoding = THREE.sRGBEncoding; document.body.append(R.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color(.03, .34, .62); s.add(new THREE.HemisphereLight(0xffffff, 0xd8b070, .9)); const l = new THREE.DirectionalLight(0xfff0d0, 1.3); l.position.set(2, 4, 4); s.add(l);
+const sand = new THREE.Mesh(new THREE.SphereGeometry(3, 48, 32), new THREE.MeshStandardMaterial({ color: new THREE.Color(.75, .55, .28) })); sand.position.y = -2.98; s.add(sand);
+const b = Models.bean(lin(1, .33, .045), 0); b.g.rotation.y = -.3; s.add(b.g); const c = new THREE.PerspectiveCamera(26, 1, .1, 50); c.position.set(0, .95, 3.7); c.lookAt(0, .68, 0); R.render(s, c);
+</script>

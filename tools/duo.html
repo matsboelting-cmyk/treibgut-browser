@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Test zu zweit</title><style>body{margin:0;display:grid;grid-template-columns:1fr 1fr;height:100vh;background:#123}iframe{border:0;width:100%;height:100%}</style>
+<body><iframe id="a"></iframe><iframe id="b"></iframe><script>
+// zwei Spieler nebeneinander; ohne ?netz laeuft die Vermittlung nur im eigenen Browser, mit ?netz ueber den echten Dienst
+const q = '../index.html?' + (/echt/.test(location.search) ? 'x' : 'test') + (/netz/.test(location.search) ? '' : '&local'); a.src = q; b.src = q;
+const A = () => a.contentWindow.eval('tg'), B = () => b.contentWindow.eval('tg'), wait = ms => new Promise(r => setTimeout(r, ms));
+// beide Spiele n Sekunden laufen lassen, die Nachrichten brauchen dazwischen echte Zeit
+async function both(s, dt = 1 / 30) { for (let i = 0; i < s / dt; i++) { A().step(dt); B().step(dt); if (i % 2) await wait(4); } }
+async function meet() { A().freeze = B().freeze = true; a.contentWindow.document.getElementById('mName').value = 'Anna'; b.contentWindow.document.getElementById('mName').value = 'Ben<b>'; a.contentWindow.document.getElementById('mHost').click(); for (let i = 0; i < 60 && !A().Net.on; i++) await wait(200); const c = A().Net.code; b.contentWindow.document.getElementById('mCode').value = c; b.contentWindow.document.getElementById('mJoin').click(); for (let i = 0; i < 120 && !B().Net.on && B().Net.role; i++) await wait(200); return [c, A().Net.role, B().Net.role, A().Net.status, B().Net.status]; }
+</script><script src="duo.js"></script>
