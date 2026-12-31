@@ -4,7 +4,9 @@
 
 Ein Inselspiel im Browser für 1 bis 4 Leute: Sturm überstehen, Treibgut sammeln, ein Boot bauen und zur nächsten Insel fahren.
 
-**Spielen:** Oben auf "Code" und dann "Download ZIP" klicken, die ZIP ganz entpacken und `index.html` doppelklicken.
+**[▶ Jetzt im Browser spielen](https://matsboelting-cmyk.github.io/treibgut-browser/)** (am PC mit Maus und Tastatur)
+
+**Herunterladen:** Oben auf "Code" und dann "Download ZIP" klicken, die ZIP ganz entpacken und `index.html` doppelklicken.
 
 | Zu zweit auf dem Floß | Sturm |
 | --- | --- |
